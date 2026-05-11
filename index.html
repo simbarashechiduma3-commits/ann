@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Angelina - Birthday</title>
+  <style>
+    :root{
+      --accent:#e11d48;     /* romantic pink */
+      --accent2:#7c3aed;    /* romantic purple */
+      --gold:#fbbf24;
+      --ink:#2b1b2b;
+      --glass: rgba(255,255,255,0.84);
+      --border: rgba(43, 27, 43, 0.12);
+    }
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, Helvetica, sans-serif;
+      color:var(--ink);
+
+      /* Photo background + romantic overlays */
+      background:
+        linear-gradient(135deg, rgba(225,29,72,0.28), rgba(124,58,237,0.22)),
+        url("bg.jpg") center/cover no-repeat fixed;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:0;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255,255,255,0.18), transparent 55%),
+        linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0.45));
+    }
+
+    .wrap{
+      position:relative;
+      z-index:1;
+      width:min(980px, 100%);
+    }
+
+    .card{
+      background: var(--glass);
+      border:1px solid var(--border);
+      border-radius:18px;
+      box-shadow: 0 22px 60px rgba(0,0,0,0.35);
+      backdrop-filter: blur(10px);
+      padding:20px;
+    }
+
+    .top{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      padding:6px;
+      margin-bottom:10px;
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(22px, 3.2vw, 36px);
+      letter-spacing:0.3px;
+      text-shadow: 0 10px 30px rgba(225,29,72,0.18);
+    }
+
+    .subtitle{
+      margin-top:6px;
+      font-weight:700;
+      color: rgba(43,27,43,0.78);
+    }
+
+    .date-badge{
+      padding:14px 14px;
+      border-radius:16px;
+      border:1px solid rgba(225,29,72,0.28);
+      background: rgba(255,255,255,0.72);
+      box-shadow: 0 14px 36px rgba(225,29,72,0.14);
+      text-align:center;
+      min-width: 280px;
+    }
+
+    .date-top{
+      font-weight:1000;
+      color:var(--accent);
+      letter-spacing:0.9px;
+      text-transform:uppercase;
+      font-size:12px;
+    }
+    .date-main{
+      margin-top:6px;
+      font-weight:1000;
+      font-size:20px;
+    }
+    .date-main span{ color: var(--gold); }
+    .date-bottom{
+      margin-top:4px;
+      color: rgba(43,27,43,0.78);
+      font-size:13px;
+      font-weight:850;
+    }
+
+    .buttons{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin:16px 6px 8px;
+      padding:6px;
+    }
+
+    button{
+      cursor:pointer;
+      border:none;
+      padding:12px 16px;
+      border-radius:14px;
+      font-weight:950;
+      color:#fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      transition: transform .08s ease, filter .2s ease, box-shadow .2s ease;
+      box-shadow: 0 18px 40px rgba(225,29,72,0.22);
+      position:relative;
+      overflow:hidden;
+    }
+    button::after{
+      content:"";
+      position:absolute;
+      inset:-30%;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.38), transparent 55%);
+      transform: rotate(12deg);
+      opacity:0.9;
+      pointer-events:none;
+    }
+    button:hover{ transform: translateY(-1px); filter:saturate(1.06); }
+    button:active{ transform: translateY(1px); }
+
+    .output{
+      margin:14px 6px 0;
+      background: rgba(255,255,255,0.86);
+      border:1px solid rgba(0,0,0,0.06);
+      border-radius:16px;
+      padding:16px;
+      display:none;
+      white-space:pre-wrap;
+      line-height:1.6;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.10);
+    }
+
+    .output .title{
+      font-weight:1000;
+      font-size:16px;
+      margin-bottom:10px;
+      color: rgba(124,58,237,0.95);
+      text-shadow: 0 10px 24px rgba(124,58,237,0.10);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .tag{
+      font-size:12px;
+      font-weight:950;
+      color: rgba(225,29,72,0.95);
+      background: rgba(225,29,72,0.08);
+      border:1px solid rgba(225,29,72,0.18);
+      padding:6px 10px;
+      border-radius:999px;
+      white-space:nowrap;
+    }
+
+    .footer-note{
+      margin:14px 6px 0;
+      font-size:13px;
+      color: rgba(43,27,43,0.78);
+      font-weight:850;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+      padding:6px;
+      text-align:center;
+    }
+
+    .heart{
+      width:10px; height:10px;
+      background: var(--accent);
+      transform: rotate(45deg);
+      border-radius:2px;
+      position:relative;
+      box-shadow: 0 10px 20px rgba(225,29,72,0.22);
+    }
+    .heart::before, .heart::after{
+      content:"";
+      width:10px; height:10px;
+      background: var(--accent);
+      border-radius:50%;
+      position:absolute;
+    }
+    .heart::before{ left:-6px; top:0; }
+    .heart::after{ top:-6px; left:0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="top">
+        <div>
+          <h1>❤️ For Angelina</h1>
+          <div class="subtitle">Tap a button to reveal the message</div>
+        </div>
+
+        <div class="date-badge">
+          <div class="date-top">Birthday Special</div>
+          <div class="date-main">
+            Happy 18th Birthday <span>Angelina</span>
+          </div>
+          <div class="date-bottom">12 May 2008</div>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button type="button" data-show="birthday">🎉 Happy 18th Birthday Message</button>
+        <button type="button" data-show="love">💖 I Love You</button>
+        <button type="button" data-show="special">✨ Sweet Birthday Special</button>
+      </div>
+
+      <!-- 1) Sweet heartfelt birthday message (updated) -->
+      <div id="birthday" class="output">
+        <div class="title">
+          <span>For my angel, Angelina ❤️</span>
+          <span class="tag">Happy 18th</span>
+        </div>
+
+Happy 18th Birthday, my beautiful Angelina.
+
+Today is more than just a date—it’s a reminder of how blessed I am that you exist.
+I’m grateful for your heart, your smile, and the way you make life feel brighter just by being you.
+
+I know life will keep unfolding with new responsibilities, new dreams, and new lessons—but I want you to never forget this: you are loved deeply, appreciated more than you realize, and always on my mind.
+
+Even if I don’t have the biggest or flashiest gift, my love is the real gift.
+I promise to keep showing up for you, cheering you on, and loving you with honesty and patience.
+
+May this new age bring you peace, joy, good health, and every blessing you’ve been praying for.
+And may God guide your steps as you grow into everything you’re meant to become.
+
+Always yours,
+your boy friend ❤️
+      </div>
+
+      <!-- 2) Your long love message (kept) -->
+      <div id="love" class="output">
+        <div class="title">
+          <span>My heart for you 💖</span>
+          <span class="tag">Forever</span>
+        </div>
+
+My dearest Angelina,
+
+I honestly don’t think words will ever be enough to explain how deeply I love you, but I still want to try because you deserve to hear it every single day. You have become such an important part of my life, my heart, and my happiness. Every moment with you feels special, and even the simplest things somehow become beautiful when you’re around. Your smile can brighten my darkest days, your voice calms my mind, and your love gives me strength in ways I never knew were possible.
+
+Before you, I never truly understood what it meant to love someone completely. But then you came into my life and changed everything. You made my world softer, warmer, brighter, and more meaningful. Loving you feels natural, like my heart was always searching for you even before we met. You are the person I think about when I wake up and the last person on my mind before I sleep. No matter how busy or difficult life gets, somehow the thought of you makes everything feel okay again.
+
+I love the way you laugh, the way you care, the way you understand me even when I struggle to explain myself. I love your kindness, your heart, your beauty, and even the little things you probably don’t notice about yourself. To me, you are absolutely incredible. You make me want to become a better person, not because you ask me to, but because loving you inspires me to grow.
+
+Angelina, I want you to know that my love for you is real, deep, and endless. I don’t just love you for the good moments; I love every part of you. I want to stand beside you through every challenge, celebrate every victory with you, wipe away your tears when life gets heavy, and remind you every day just how precious you are to me. I want to be your peace when the world feels loud and your safe place when things get hard.
+
+Sometimes I catch myself smiling for no reason, and then I realize it’s because of you. Because somehow, just knowing you exist makes my life better. You have touched my soul in a way nobody else ever has. You are not just someone I love — you are someone I cherish with all my heart.
+
+If I could give you one thing in this life, it would be the ability to see yourself through my eyes. Then you would truly understand how special, beautiful, and irreplaceable you are to me. I would choose you over and over again, in every lifetime, in every world, and in every version of life.
+
+Thank you for being you. Thank you for loving me, supporting me, and bringing so much light into my life. I promise to keep loving you with honesty, loyalty, passion, and my whole heart. No matter where life takes us, a part of me will always belong to you.
+
+I love you more than words can ever explain, Angelina. More than distance, more than time, more than anything.
+
+Forever yours ❤️
+      </div>
+
+      <!-- 3) Special birthday message (kept, with title cleaned) -->
+      <div id="special" class="output">
+        <div class="title">
+          <span>Happy Birthday Angelina ❤️</span>
+          <span class="tag">Blessings</span>
+        </div>
+
+Today is such a special day because it’s the day someone truly amazing was born. I honestly thank God for your life, for your heart, and for the beautiful person you are becoming every single day. I hope this new age brings you peace, happiness, success, good health, and everything your heart has been praying for.
+
+I want you to know how much I genuinely love, cherish, and appreciate you. Sometimes I struggle to explain it properly, but my feelings for you are very real. You mean so much to me, more than you probably realize. You’ve become such an important part of my life, and I’m grateful for every moment, every conversation, every laugh, and even the difficult moments because they’ve helped me understand you more deeply.
+
+And even when you think I don’t understand you, please believe that I try my best to. I notice the little things about you when you’re quiet, when something is bothering you, when you’re trying to stay strong even though you’re tired inside. I may not always say the perfect words, but I see you, I care about you deeply, and I’ll always want the best for you.
+
+Angelina, I really believe we both have bright futures ahead of us. We need to keep pushing ourselves, studying hard, staying disciplined, and focusing on becoming successful people. Life isn’t always easy, but I know we’re capable of achieving great things if we stay determined and never give up. I want us to make our parents proud, to make ourselves proud, and to build lives we’ll look back on with happiness one day.
+
+Most importantly, never forget God in everything you do. Keep praying often, even when life feels confusing or stressful. God listens, even during the silent moments. Read your Bible, stay close to Him, and trust His plans for your life because they are bigger and better than anything we can imagine for ourselves. I pray that God continues protecting you, guiding your heart, blessing your future, and surrounding you with love and peace.
+
+Thank you for being the amazing person you are. Thank you for your kindness, your patience, your heart, and the love you give so naturally. You inspire me in many ways, and I’m truly thankful to have you in my life.
+
+On your birthday, I just want you to smile, enjoy yourself, and remember how loved and valued you are. No matter what happens, I’ll always care about you deeply and want to see you happy, growing, succeeding, and becoming everything you dream of being.
+
+Happy Birthday once again, Angelina ❤️
+May this year be full of blessings, growth, success, laughter, answered prayers, and endless beautiful memories.
+
+Take care of yourself for me.
+      </div>
+
+      <div class="footer-note">
+        <span class="heart" aria-hidden="true"></span>
+        <span>Romantic page for Angelina • Happy 18th Birthday</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('button[data-show]');
+    const outputs = document.querySelectorAll('.output');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        outputs.forEach(o => o.style.display = 'none');
+        const target = document.getElementById(btn.dataset.show);
+        if (target) target.style.display = 'block';
+      });
+    });
+  </script>
+</body>
+</html>
